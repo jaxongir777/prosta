@@ -1,0 +1,166 @@
+
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #0f172a;
+}
+
+/* ===== HEADER ===== */
+.header {
+  width: 100%;
+  padding: 20px 0;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  position: relative;
+  z-index: 10;
+}
+
+/* Pastki gradient chiziq */
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 85%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #38bdf8,
+    #818cf8,
+    transparent
+  );
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ===== HEADER CONTAINER ===== */
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ===== LOGO ===== */
+.header-container img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  cursor: pointer;
+  transition: 0.4s ease;
+  filter: drop-shadow(0 0 8px #38bdf8);
+}
+
+.header-container img:hover {
+  transform: rotate(360deg) scale(1.1);
+  filter: drop-shadow(0 0 15px #818cf8);
+}
+
+/* ===== NAVIGATION ===== */
+.header-list {
+  display: flex;
+  align-items: center;
+  gap: 45px;
+  list-style: none;
+}
+
+/* ===== LINKS ===== */
+.link {
+  position: relative;
+  display: inline-block;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 10px 0;
+  transition: 0.3s ease;
+}
+
+/* Birinchi psevdoelement */
+.link::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 3px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+  transform: translateX(-50%);
+  transition: width 0.35s ease;
+}
+
+/* Ikkinchi psevdoelement */
+.link::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -12px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #38bdf8;
+  opacity: 0;
+  transform: translateY(-50%) scale(0);
+  transition: 0.3s ease;
+}
+
+/* HOVER */
+.link:hover {
+  color: #38bdf8;
+  transform: translateY(-3px);
+  text-shadow: 0 0 12px #38bdf880;
+}
+
+.link:hover::before {
+  width: 100%;
+}
+
+.link:hover::after {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .header {
+    padding: 15px 0;
+  }
+
+  .container {
+    width: 92%;
+  }
+
+  .header-container img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .header-list {
+    gap: 18px;
+  }
+
+  .link {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 350px) {
+  .header-list {
+    gap: 12px;
+  }
+
+  .link {
+    font-size: 12px;
+  }
+}
